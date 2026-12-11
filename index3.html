@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Free browser-based image and text tools. Convert, resize and compress images, create PDFs, and work with text.">
+  <title>QuickTools — Free Online Tools</title>
+  <style>
+    :root{--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--line:#263750;--text:#edf4ff;--muted:#a7b6cc;--accent:#5eead4;--accent2:#60a5fa;--danger:#fda4af;--shadow:0 18px 50px #0005}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 15% 0%,#1b3450 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    .wrap{width:min(1120px,92%);margin:auto}.top{padding:25px 0 18px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:850;font-size:21px;letter-spacing:.2px}.logo{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#071321;font-weight:950}
+    .badge{font-size:12px;color:var(--accent);border:1px solid #2b766f;padding:5px 10px;border-radius:99px}
+    .hero{padding:35px 0 26px;text-align:center}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:0 0 12px}.hero h1 span{color:var(--accent)}.hero p{color:var(--muted);max-width:650px;margin:0 auto}
+    .search{margin:25px auto 0;max-width:560px;position:relative}.search input{width:100%;padding:15px 18px;border:1px solid var(--line);border-radius:14px;background:#101b2c;color:var(--text);outline:none;font-size:15px}.search input:focus{border-color:var(--accent)}
+    .ad-wrap{margin:18px auto 25px;min-height:90px;display:flex;align-items:center;justify-content:center;text-align:center;border:1px dashed #3b506b;border-radius:14px;background:#101a29;color:#8294ad;padding:12px}
+    .ad-label{font-size:10px;letter-spacing:1.5px;color:#8294ad;margin-bottom:4px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0 35px}.card{background:linear-gradient(155deg,var(--panel),#101a2a);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);min-height:154px;cursor:pointer;transition:.18s transform,.18s border-color}.card:hover{transform:translateY(-3px);border-color:#4b8c91}.icon{width:43px;height:43px;border-radius:13px;background:#1d3448;display:grid;place-items:center;font-size:22px;margin-bottom:13px}.card h3{margin:0 0 5px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:13px}
+    .workspace{display:none;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;margin:0 0 35px;box-shadow:var(--shadow)}.workspace.active{display:block}.work-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.work-head h2{margin:0;font-size:22px}.back{background:#24354d;color:var(--text);border:1px solid #40536d;border-radius:10px;padding:8px 12px;cursor:pointer}
+    .field{margin:14px 0}.field label{display:block;font-weight:650;margin-bottom:7px}.field input[type=file],.field input[type=number],.field input[type=text],.field textarea,.field select{width:100%;padding:12px;border:1px solid #3a4d68;border-radius:11px;background:#0d1727;color:var(--text);font:inherit}.field textarea{min-height:145px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .btn{border:0;border-radius:11px;background:linear-gradient(135deg,var(--accent),#67b7ff);color:#071321;font-weight:800;padding:12px 17px;cursor:pointer}.btn:disabled{opacity:.45;cursor:not-allowed}.btn.secondary{background:#263950;color:var(--text);border:1px solid #40536d}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.status{color:var(--muted);margin-top:12px;white-space:pre-wrap}.preview{max-width:100%;max-height:300px;display:block;margin:14px auto;border-radius:12px}.note{font-size:12px;color:var(--muted)}.result{padding:13px;background:#0c1726;border:1px solid var(--line);border-radius:11px;overflow-wrap:anywhere;margin-top:12px}
+    footer{border-top:1px solid var(--line);padding:24px 0 35px;text-align:center;color:var(--muted);font-size:13px}footer a{color:var(--accent)}
+    @media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.top{padding-top:18px}.workspace{padding:16px}}
+    @media(max-width:480px){.grid{grid-template-columns:1fr 1fr;gap:10px}.card{padding:14px;min-height:145px}.card h3{font-size:15px}.card p{font-size:12px}.row{grid-template-columns:1fr}.badge{display:none}}
+  </style>
+</head>
+<body>
+  <header class="wrap top">
+    <div class="brand"><div class="logo">Q</div> QuickTools</div>
+    <div class="badge">FREE • BROWSER-BASED TOOLS</div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Simple tools. <span>Instant results.</span></h1>
+      <p>Convert images, create PDFs, resize files and work with text — right in your browser. Your selected files are processed on your device.</p>
+      <div class="search"><input id="search" type="search" placeholder="Search a tool..." aria-label="Search tools"></div>
+    </section>
+
+    <section class="ad-wrap" aria-label="Advertisement">
+      <div>
+        <div class="ad-label">ADVERTISEMENT</div>
+        <!-- ADSTERRA AD UNIT: Paste your single Adsterra ad-unit code below this line. -->
+        <!-- PASTE ADSTERRA AD UNIT CODE HERE -->
+        <!-- END ADSTERRA AD UNIT -->
+      </div>
+    </section>
+
+    <section class="grid" id="toolGrid">
+      <article class="card" data-tool="image-convert"><div class="icon">🖼️</div><h3>Image Converter</h3><p>Convert JPG, PNG and WebP formats.</p></article>
+      <article class="card" data-tool="compress"><div class="icon">📦</div><h3>Image Compressor</h3><p>Reduce image file size.</p></article>
+      <article class="card" data-tool="resize"><div class="icon">↔️</div><h3>Image Resizer</h3><p>Set custom image dimensions.</p></article>
+      <article class="card" data-tool="pdf"><div class="icon">📄</div><h3>Image to PDF</h3><p>Turn an image into a PDF file.</p></article>
+      <article class="card" data-tool="word"><div class="icon">🔤</div><h3>Word Counter</h3><p>Count words, characters and lines.</p></article>
+      <article class="card" data-tool="case"><div class="icon">Aa</div><h3>Text Case Converter</h3><p>Uppercase, lowercase and more.</p></article>
+      <article class="card" data-tool="base64"><div class="icon">🔐</div><h3>Base64 Converter</h3><p>Encode or decode text locally.</p></article>
+      <article class="card" data-tool="qr"><div class="icon">▦</div><h3>QR Code Generator</h3><p>Create a QR code from text or a link.</p></article>
+    </section>
+
+    <section class="workspace" id="workspace">
+      <div class="work-head"><h2 id="toolTitle">Tool</h2><button class="back" id="backBtn">← All tools</button></div>
+      <div id="toolBody"></div>
+    </section>
+
+  </main>
+
+  <footer><div class="wrap">© <span id="year"></span> QuickTools. Free tools that run in your browser.</div></footer>
+
+  <!-- Optional libraries used only for PDF creation and QR generation; these are libraries, not API services. -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    const $ = s => document.querySelector(s);
+    const workspace = $('#workspace'), toolBody = $('#toolBody'), toolTitle = $('#toolTitle');
+    let activeTool = null, currentObjectUrl = null;
+    $('#year').textContent = new Date().getFullYear();
+
+    const toolNames = {
+      'image-convert':'Image Converter','compress':'Image Compressor','resize':'Image Resizer',
+      'pdf':'Image to PDF','word':'Word Counter','case':'Text Case Converter',
+      'base64':'Base64 Converter','qr':'QR Code Generator'
+    };
+    document.querySelectorAll('.card').forEach(card => card.addEventListener('click', () => openTool(card.dataset.tool)));
+    $('#backBtn').addEventListener('click', () => { workspace.classList.remove('active'); activeTool=null; });
+    $('#search').addEventListener('input', e => {
+      const q=e.target.value.toLowerCase();
+      document.querySelectorAll('.card').forEach(c => c.style.display=c.innerText.toLowerCase().includes(q)?'':'none');
+    });
+
+    function openTool(name){
+      activeTool=name; toolTitle.textContent=toolNames[name]; workspace.classList.add('active');
+      toolBody.innerHTML = templates[name]();
+      workspace.scrollIntoView({behavior:'smooth',block:'start'});
+      if(name==='word') $('#textInput').addEventListener('input', updateWordStats);
+      if(name==='qr') setupQR();
+    }
+    function fileField(accept='image/*'){return `<div class="field"><label>Select an image</label><input id="fileInput" type="file" accept="${accept}"></div><img id="preview" class="preview" hidden><div id="status" class="status"></div>`;}
+    const templates = {
+      'image-convert':()=>`${fileField()}<div class="field"><label>Convert to</label><select id="format"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select></div><div class="actions"><button class="btn" id="run">Convert & Download</button></div><p class="note">Transparent areas become white when converting to JPG.</p>`,
+      'compress':()=>`${fileField()}<div class="field"><label>Image quality: <span id="qualityVal">75%</span></label><input id="quality" type="range" min="10" max="100" value="75" style="width:100%"></div><div class="actions"><button class="btn" id="run">Compress & Download</button></div><p class="note">Compression output is JPG. Results depend on the original image.</p>`,
+      'resize':()=>`${fileField()}<div class="row"><div class="field"><label>Width (px)</label><input id="width" type="number" min="1" max="12000" value="800"></div><div class="field"><label>Height (px)</label><input id="height" type="number" min="1" max="12000" value="600"></div></div><div class="field"><label><input id="keep" type="checkbox" checked> Keep aspect ratio</label></div><div class="actions"><button class="btn" id="run">Resize & Download</button></div>`,
+      'pdf':()=>`${fileField()}<div class="actions"><button class="btn" id="run">Create PDF</button></div><p class="note">Creates a one-page PDF from the selected image. The PDF library is loaded from a CDN.</p>`,
+      'word':()=>`<div class="field"><label>Enter or paste text</label><textarea id="textInput" placeholder="Type or paste your text here..."></textarea></div><div class="result" id="stats">Words: 0 · Characters: 0 · Characters (no spaces): 0 · Lines: 0</div><div class="actions"><button class="btn secondary" id="clear">Clear</button></div>`,
+      'case':()=>`<div class="field"><label>Your text</label><textarea id="textInput" placeholder="Type or paste text here..."></textarea></div><div class="actions"><button class="btn" data-case="upper">UPPERCASE</button><button class="btn" data-case="lower">lowercase</button><button class="btn secondary" data-case="title">Title Case</button><button class="btn secondary" data-case="sentence">Sentence case</button><button class="btn secondary" id="copy">Copy</button></div><div id="status" class="status"></div>`,
+      'base64':()=>`<div class="field"><label>Text</label><textarea id="textInput" placeholder="Enter text..."></textarea></div><div class="actions"><button class="btn" id="encode">Encode</button><button class="btn secondary" id="decode">Decode</button><button class="btn secondary" id="copy">Copy result</button></div><div class="result" id="result" style="min-height:55px"></div><div id="status" class="status"></div>`,
+      'qr':()=>`<div class="field"><label>Text or URL</label><input id="qrText" type="text" placeholder="https://example.com"></div><div class="actions"><button class="btn" id="makeQR">Generate QR</button><button class="btn secondary" id="downloadQR">Download PNG</button></div><div id="qrBox" class="result" style="width:max-content;max-width:100%;min-width:170px;min-height:170px;margin-top:16px;background:white"></div><div id="status" class="status"></div>`
+    };
+
+    function loadImage(file){
+      return new Promise((resolve,reject)=>{
+        if(!file || !file.type.startsWith('image/')) return reject(new Error('Please select a valid image file.'));
+        const url=URL.createObjectURL(file), img=new Image();
+        img.onload=()=>resolve({img,url,file}); img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('Could not read this image.'));}; img.src=url;
+      });
+    }
+    function canvasBlob(canvas,type,quality){
+      return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('Could not create the output file.')),type,quality));
+    }
+    function downloadBlob(blob,name){
+      if(currentObjectUrl) URL.revokeObjectURL(currentObjectUrl);
+      currentObjectUrl=URL.createObjectURL(blob);
+      const a=document.createElement('a'); a.href=currentObjectUrl; a.download=name; document.body.appendChild(a); a.click(); a.remove();
+    }
+    function canvasFor(img,w=img.naturalWidth,h=img.naturalHeight,white=false){
+      const c=document.createElement('canvas'); c.width=w;c.height=h;const ctx=c.getContext('2d');
+      if(white){ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);}ctx.drawImage(img,0,0,w,h);return c;
+    }
+    function setStatus(msg){const s=$('#status');if(s)s.textContent=msg;}
+    function updateWordStats(){
+      const t=$('#textInput').value;
+      const words=t.trim()?t.trim().split(/\s+/).length:0;
+      $('#stats').textContent=`Words: ${words} · Characters: ${t.length} · Characters (no spaces): ${t.replace(/\s/g,'').length} · Lines: ${t? t.split(/\r\n|\r|\n/).length:0}`;
+    }
+    function setupQR(){
+      $('#makeQR').addEventListener('click',()=>{
+        const val=$('#qrText').value.trim();$('#qrBox').innerHTML='';
+        if(!val){setStatus('Enter some text or a URL first.');return;}
+        if(!window.QRCode){setStatus('QR library did not load. Check your internet connection.');return;}
+        new QRCode($('#qrBox'),{text:val,width:150,height:150,colorDark:'#000000',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});
+        setStatus('QR code generated.');
+      });
+      $('#downloadQR').addEventListener('click',()=>{
+        const img=$('#qrBox').querySelector('img'),canvas=$('#qrBox').querySelector('canvas');
+        const src=img?.src || canvas?.toDataURL();
+        if(!src){setStatus('Generate a QR code first.');return;}
+        const a=document.createElement('a');a.href=src;a.download='quicktools-qr.png';a.click();
+      });
+    }
+    toolBody.addEventListener('click',async e=>{
+      if(!activeTool)return;
+      if(e.target.matches('[data-case]')){
+        const t=$('#textInput'),v=t.value,mode=e.target.dataset.case;
+        t.value=mode==='upper'?v.toUpperCase():mode==='lower'?v.toLowerCase():mode==='title'?v.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()):v.toLowerCase().replace(/(^\s*\w|[.!?]\s+\w)/g,c=>c.toUpperCase());
+      }
+      if(e.target.id==='clear'){$('#textInput').value='';updateWordStats();}
+      if(e.target.id==='copy'){
+        const value=activeTool==='base64'?$('#result').textContent:$('#textInput').value;
+        try{await navigator.clipboard.writeText(value);setStatus('Copied to clipboard.');}catch{setStatus('Clipboard access is unavailable in this browser.');}
+      }
+      if(e.target.id==='encode'||e.target.id==='decode'){
+        try{const v=$('#textInput').value;$('#result').textContent=e.target.id==='encode'?btoa(unescape(encodeURIComponent(v))):decodeURIComponent(escape(atob(v.trim())));setStatus('Done.');}
+        catch{setStatus('Invalid Base64 input or unsupported text.');}
+      }
+    });
+    // Bind image processing once per tool view.
+    const originalOpenTool=openTool;
+    openTool=function(name){
+      originalOpenTool(name);
+      if(['image-convert','compress','resize','pdf'].includes(name)){
+        $('#fileInput').addEventListener('change',async e=>{
+          try { const data=await loadImage(e.target.files[0]); $('#preview').src=data.url; $('#preview').hidden=false; setStatus(`Loaded: ${data.img.naturalWidth} × ${data.img.naturalHeight}px`); }
+          catch(err) { setStatus(err.message); }
+        });
+        $('#run').addEventListener('click',runImageAction);
+        if(name==='compress')$('#quality').addEventListener('input',e=>$('#qualityVal').textContent=e.target.value+'%');
+      }
+    };
+    async function runImageAction(){
+      const input=$('#fileInput'),file=input.files[0];
+      try{
+        const data=await loadImage(file);let canvas,blob,name;
+        if(activeTool==='image-convert'){
+          const type=$('#format').value;canvas=canvasFor(data.img, data.img.naturalWidth,data.img.naturalHeight,type==='image/jpeg');
+          blob=await canvasBlob(canvas,type,.92);name='converted-image.'+(type==='image/png'?'png':type==='image/jpeg'?'jpg':'webp');
+        }else if(activeTool==='compress'){
+          canvas=canvasFor(data.img,data.img.naturalWidth,data.img.naturalHeight,true);
+          blob=await canvasBlob(canvas,'image/jpeg',Number($('#quality').value)/100);name='compressed-image.jpg';
+        }else if(activeTool==='resize'){
+          let w=Number($('#width').value),h=Number($('#height').value);
+          if(!Number.isInteger(w)||!Number.isInteger(h)||w<1||h<1||w>12000||h>12000)throw new Error('Enter valid dimensions between 1 and 12000.');
+          if($('#keep').checked){h=Math.round(w*data.img.naturalHeight/data.img.naturalWidth);$('#height').value=h;}
+          canvas=canvasFor(data.img,w,h);blob=await canvasBlob(canvas,'image/png');name='resized-image.png';
+        }else{
+          if(!window.jspdf?.jsPDF)throw new Error('PDF library did not load. Check your internet connection.');
+          canvas=canvasFor(data.img);const {jsPDF}=window.jspdf;
+          const pdf=new jsPDF({orientation:canvas.width>canvas.height?'landscape':'portrait',unit:'px',format:[canvas.width,canvas.height]});
+          pdf.addImage(canvas.toDataURL('image/jpeg',.92),'JPEG',0,0,canvas.width,canvas.height);pdf.save('image-to-pdf.pdf');
+          setStatus('PDF created successfully.');URL.revokeObjectURL(data.url);return;
+        }
+        downloadBlob(blob,name);setStatus(`Finished. File size: ${(blob.size/1024).toFixed(1)} KB`);URL.revokeObjectURL(data.url);
+      }catch(err){setStatus(err.message||'Unable to process this file.');}
+    }
+  </script>
+
+  <!-- ADSTERRA ANTI-ADBLOCK: Paste the official anti-adblock code supplied in your Adsterra dashboard below. -->
+  <!-- PASTE ADSTERRA ANTI-ADBLOCK CODE HERE -->
+  <!-- END ADSTERRA ANTI-ADBLOCK CODE -->
+</body>
+</html>
